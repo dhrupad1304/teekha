@@ -56,7 +56,8 @@ export function BagScreen() {
       </div>
 
       <div className={s.layout}>
-        <section aria-label="Items in your bag" className={s.items}>
+        <section aria-labelledby="items-h" className={s.items}>
+          <h2 id="items-h" className="visually-hidden">Items in your bag</h2>
           <div className={s.delivery} data-free={totals.toFreeDelivery === 0 || undefined}>
             <Icon name="truck" size={22} />
             <div className={s.deliveryText}>

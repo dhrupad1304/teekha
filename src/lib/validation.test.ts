@@ -41,6 +41,9 @@ describe("cards", () => {
     expect(formatExpiry("9")).toBe("09/");
     expect(formatExpiry("1")).toBe("1");
     expect(formatExpiry("0829")).toBe("08/29");
+    expect(formatExpiry("929")).toBe("09/29"); // pasted
+    expect(formatExpiry("12/2")).toBe("12/2");
+    expect(formatExpiry("08/", "08/2")).toBe("08"); // backspacing over the slash
     const now = new Date("2026-12-19");
     expect(validateExpiry("12/26", now)).toBeNull(); // valid through end of month
     expect(validateExpiry("11/26", now)).toMatch(/expired/);

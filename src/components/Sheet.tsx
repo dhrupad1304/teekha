@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 import s from "./Sheet.module.css";
 
@@ -16,6 +17,8 @@ interface Props {
  * Bottom sheet on phones, centred dialog on larger screens. Built on the
  * native <dialog>: focus trapping, Esc-to-close, an inert background and
  * focus restoration come from the browser instead of custom code.
+ * Rendered into <body> through a portal so a sheet opened from inside a form
+ * (e.g. the new-address form inside checkout) never nests one form in another.
  */
 export function Sheet({ open, onClose, title, hideTitle, children, footer }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -36,12 +39,15 @@ export function Sheet({ open, onClose, title, hideTitle, children, footer }: Pro
     };
   }, [open]);
 
-  return (
+  return createPortal(
     <dialog
       ref={ref}
       className={s.dialog}
       aria-labelledby="sheet-title"
       onClose={onClose}
+      // React events bubble through portals along the component tree, so stop
+      // a form submit inside the sheet from also submitting a form around it.
+      onSubmit={(e) => e.stopPropagation()}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -65,6 +71,7 @@ export function Sheet({ open, onClose, title, hideTitle, children, footer }: Pro
           {footer && <footer className={s.foot}>{footer}</footer>}
         </div>
       )}
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }

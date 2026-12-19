@@ -6,13 +6,16 @@ interface Props {
   title: string;
   body: ReactNode;
   action?: ReactNode;
+  /** h1 when the empty state is the whole page; h2 when it sits under a page heading. */
+  level?: 1 | 2;
 }
 
-export function EmptyState({ art, title, body, action }: Props) {
+export function EmptyState({ art, title, body, action, level = 1 }: Props) {
+  const Heading = level === 1 ? "h1" : "h2";
   return (
     <section className={s.empty}>
       {art && <div className={s.art}>{art}</div>}
-      <h2 className={s.title}>{title}</h2>
+      <Heading className={s.title}>{title}</Heading>
       <p className={s.body}>{body}</p>
       {action && <div className={s.action}>{action}</div>}
     </section>

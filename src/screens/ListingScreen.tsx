@@ -195,9 +195,11 @@ export function ListingScreen() {
         </div>
       </div>
 
-      <section className="page" aria-label="Products" aria-busy={!products}>
+      <section className="page" aria-labelledby="products-h" aria-busy={!products}>
+        <h2 id="products-h" className="visually-hidden">Products</h2>
         {error ? (
           <EmptyState
+            level={2}
             title="The shelf didn't load"
             body="Something went wrong fetching products. It's probably us, not you."
             action={<button className="btn" onClick={load}><Icon name="refresh" size={18} /> Try again</button>}
@@ -209,6 +211,7 @@ export function ListingScreen() {
         ) : results.length === 0 ? (
           state.wishlistOnly && activeFilters === 0 ? (
             <EmptyState
+            level={2}
               art={<EmptyBottle />}
               title="Nothing saved yet"
               body="Tap the heart on anything that catches your eye and it'll wait for you here."
@@ -216,6 +219,7 @@ export function ListingScreen() {
             />
           ) : (
             <EmptyState
+            level={2}
               art={<EmptyBottle />}
               title="Too hot to find"
               body={

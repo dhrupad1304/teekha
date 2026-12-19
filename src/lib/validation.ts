@@ -59,8 +59,10 @@ export function validateCardNumber(raw: string): string | null {
 
 /** Typing "0827" gives "08/27"; typing "9" gives "09/" for you. */
 export function formatExpiry(raw: string, prev = ""): string {
-  let d = digitsOnly(raw).slice(0, 4);
-  if (d.length === 1 && Number(d) > 1) d = `0${d}`;
+  let d = digitsOnly(raw);
+  // A month can't start with 2–9, so "9" means "09" (typed or pasted).
+  if (d.length > 0 && Number(d[0]) > 1) d = `0${d}`;
+  d = d.slice(0, 4);
   const deleting = raw.length < prev.length;
   if (d.length >= 3) return `${d.slice(0, 2)}/${d.slice(2)}`;
   if (d.length === 2 && !deleting) return `${d}/`;
