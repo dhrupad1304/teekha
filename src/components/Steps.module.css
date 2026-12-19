@@ -1,0 +1,65 @@
+.steps ol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.steps li + li::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--line);
+}
+
+.steps li > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  text-decoration: none;
+}
+
+.steps a:hover {
+  color: var(--ink);
+}
+
+.n {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  font-size: 11px;
+}
+
+.steps li[data-state="current"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.steps li[data-state="current"] .n {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.steps li[data-state="done"] .n {
+  background: var(--leaf);
+  color: #fff;
+  border-color: var(--leaf);
+}

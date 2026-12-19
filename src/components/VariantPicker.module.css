@@ -1,0 +1,102 @@
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.option {
+  position: relative;
+  flex: 1 1 140px;
+}
+
+.group[data-compact] .option {
+  flex: 0 0 auto;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip {
+  display: grid;
+  gap: 2px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.group[data-compact] .chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  place-items: center;
+}
+
+.size {
+  font-weight: 750;
+}
+
+.group[data-compact] .size {
+  font-size: 14px;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.off {
+  color: var(--chilli-dark);
+  font-weight: 650;
+}
+
+.option:hover .chip {
+  border-color: var(--muted);
+}
+
+.option input:checked + .chip {
+  border-color: var(--ink);
+  background: var(--turmeric-soft);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.option input:focus-visible + .chip {
+  outline: 3px solid var(--turmeric);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--ink);
+}
+
+.option[data-disabled] .chip {
+  border-style: dashed;
+  color: var(--muted);
+  background: var(--sand);
+}
+
+.option[data-disabled] .size {
+  text-decoration: line-through;
+}
+
+.option[data-disabled] input {
+  cursor: not-allowed;
+}

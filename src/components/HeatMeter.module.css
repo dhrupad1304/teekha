@@ -1,0 +1,31 @@
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.bars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.bar {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sand-2);
+}
+
+.bar[data-on] {
+  background: color-mix(in oklab, var(--turmeric), var(--chilli-dark) calc(var(--i) * 25%));
+}
+
+.meter[data-compact] .bar {
+  width: 7px;
+  height: 7px;
+}

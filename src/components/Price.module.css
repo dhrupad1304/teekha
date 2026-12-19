@@ -1,0 +1,40 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.now {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.mrp {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.off {
+  color: var(--chilli-dark);
+  font-weight: 750;
+  font-size: 14px;
+}
+
+.price[data-size="sm"] .now {
+  font-size: 16px;
+}
+
+.price[data-size="sm"] .mrp,
+.price[data-size="sm"] .off {
+  font-size: 13px;
+}
+
+.price[data-size="lg"] .now {
+  font-size: 28px;
+}
+
+.price[data-size="lg"] .mrp,
+.price[data-size="lg"] .off {
+  font-size: 16px;
+}
