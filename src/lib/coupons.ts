@@ -50,7 +50,7 @@ export function evaluateCoupon(coupon: Coupon, lines: ResolvedLine[], now = new 
 }
 
 /** Highest saving wins; on a tie, the one with the lower minimum. */
-export function bestCoupon(lines: ResolvedLine[], now = new Date()): Coupon | null {
+export function bestCoupon(lines: ResolvedLine[], now = new Date()): { coupon: Coupon; discount: number } | null {
   let best: { coupon: Coupon; discount: number } | null = null;
   for (const c of COUPONS) {
     const r = evaluateCoupon(c, lines, now);
@@ -59,7 +59,7 @@ export function bestCoupon(lines: ResolvedLine[], now = new Date()): Coupon | nu
       best = { coupon: c, discount: r.discount };
     }
   }
-  return best?.coupon ?? null;
+  return best;
 }
 
 export function splitCoupons(lines: ResolvedLine[], now = new Date()) {
