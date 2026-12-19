@@ -1,0 +1,274 @@
+.page {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.burst {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+}
+
+.burst span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 18px;
+  margin: -9px 0 0 -5px;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  background: var(--chilli);
+  opacity: 0;
+  animation: fly 0.9s var(--ease-out) 0.45s forwards;
+}
+
+.burst span:nth-child(3n) {
+  background: var(--turmeric);
+}
+
+.burst span:nth-child(3n + 1) {
+  background: var(--leaf-2);
+}
+
+.check {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  animation: pop 0.5s var(--ease-spring) both;
+}
+
+.check circle {
+  fill: var(--leaf);
+}
+
+.check path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw 0.45s var(--ease-out) 0.3s forwards;
+}
+
+.stamp {
+  padding: 4px 14px;
+  border: 3px solid var(--chilli);
+  border-radius: 8px;
+  color: var(--chilli);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  animation: stamp 0.4s var(--ease-spring) 0.7s both;
+}
+
+.title {
+  font-size: clamp(36px, 7vw, 64px);
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.title span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.42em;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  font-variation-settings: "wdth" 100;
+}
+
+.lede {
+  max-width: 48ch;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.card {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 22px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+
+.cardTitle {
+  font-family: var(--font-body);
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.facts dd {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.copy {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+}
+
+.copy:hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.delivery {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.deliveryWhen {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.deliveryWhere {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+}
+
+.secondary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.items {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 16px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.thumb {
+  display: block;
+  aspect-ratio: 1;
+  padding: 3px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--tile) 22%, #fff6e8);
+}
+
+.itemName {
+  display: grid;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.itemName span {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fly {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1);
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(2.2);
+  }
+}
