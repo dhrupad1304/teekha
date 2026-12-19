@@ -2,7 +2,7 @@
 
 A small shopping flow for **Teekha**, a made-up store selling small-batch Indian hot sauces, chilli oils, achaar, rubs and spicy snacks (chips, namkeen, makhana). It covers browsing, the bag, coupons, checkout and a mocked payment, ending on an order confirmation.
 
-**Live:** _add your deployed link here_ · **Video:** _add your recording link here_
+**Live:** https://teekha.vercel.app · **Video:** _add your recording link here_
 
 | Listing | Bag | Coupons | Checkout | Success |
 | --- | --- | --- | --- | --- |
