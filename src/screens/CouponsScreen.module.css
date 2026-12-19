@@ -299,3 +299,7 @@
     font-size: 21px;
   }
 }
+
+.terms[hidden] {
+  display: none;
+}
