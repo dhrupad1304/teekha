@@ -9,7 +9,7 @@ Teekha is a made-up store selling small-batch Indian hot sauces, chilli oils, ac
 | What | Link |
 | --- | --- |
 | 🚀 **Live app** | **https://teekha.vercel.app** |
-| 🎥 **Video walkthrough** | **[Watch on Google Drive](https://drive.google.com/file/d/1-5eVqQELhbq3L3-UTCP41yYpRm2ukP_2/view?usp=sharing)** |
+| 🎥 **Video walkthrough** | **[Watch on Google Drive](https://drive.google.com/file/d/1QvHpHNDD2yzUNt7R6RN-MfM28sIIcutz/view?usp=drive_link)** |
 | 💻 **Source code** | https://github.com/dhrupad1304/teekha |
 | 🖼️ **Screenshots** (all five screens, mobile + desktop) | [`docs/screenshots`](docs/screenshots) and below |
 | 🧠 **Thought process** | [`THOUGHT_PROCESS.md`](THOUGHT_PROCESS.md) |
