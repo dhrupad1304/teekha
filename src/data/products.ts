@@ -5,6 +5,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   oil: "Chilli oils",
   achaar: "Achaar",
   rub: "Rubs & flakes",
+  snack: "Snacks",
 };
 
 /**
@@ -281,5 +282,115 @@ export const PRODUCTS: Product[] = [
     art: { vessel: "pouch", body: "#141414", label: "#E8391C", ink: "#FFFFFF", cap: "#E8391C" },
     tags: ["reaper", "extreme", "flakes"],
     createdRank: 0,
+  },
+
+  /* ---------- Snacks ---------- */
+  {
+    id: "bhut-chips",
+    brand: "Teekha House",
+    name: "Bhut Jolokia Chips",
+    category: "snack",
+    heat: 4,
+    scoville: 90000,
+    description:
+      "Thick-cut potato chips dusted with ghost pepper, smoked salt and a whisper of lime. The bag says share. Nobody shares.",
+    notes: ["Ghost pepper dust", "Kettle-cooked", "Lime"],
+    variants: [
+      { id: "60", label: "60 g", price: 99, mrp: 120, inStock: true },
+      { id: "150", label: "150 g", price: 199, mrp: 249, inStock: true },
+    ],
+    art: { vessel: "packet", body: "#E8391C", label: "#FFD23F", ink: "#2A0A05", cap: "#1B1B1B" },
+    tags: ["chips", "crisps", "new", "potato"],
+    createdRank: 0.2,
+  },
+  {
+    id: "ghost-nachos",
+    brand: "Northeast Heat",
+    name: "Ghost Pepper Nachos",
+    category: "snack",
+    heat: 5,
+    scoville: 250000,
+    description:
+      "Stone-ground corn chips with bhut jolokia and smoked paprika. Built for dipping in our sauces, or for crying quietly on their own.",
+    notes: ["Corn tortilla", "Bhut jolokia", "Smoked paprika"],
+    variants: [
+      { id: "120", label: "120 g", price: 169, mrp: 220, inStock: true },
+      { id: "240", label: "240 g", price: 299, mrp: 399, inStock: true },
+    ],
+    art: { vessel: "packet", body: "#1A1A1A", label: "#FF5C39", ink: "#FFFFFF", cap: "#FF5C39" },
+    tags: ["chips", "nachos", "new", "extreme"],
+    createdRank: 0.4,
+  },
+  {
+    id: "banana-chips",
+    brand: "Kerala Crunch Co.",
+    name: "Peri-Peri Banana Chips",
+    category: "snack",
+    heat: 2,
+    scoville: 6000,
+    description:
+      "Nendran bananas sliced paper-thin, fried in coconut oil and tossed in peri-peri. Sweet, salty, tangy, gone.",
+    notes: ["Nendran banana", "Coconut oil", "Peri-peri"],
+    variants: [
+      { id: "100", label: "100 g", price: 129, mrp: 149, inStock: true },
+      { id: "250", label: "250 g", price: 279, mrp: 349, inStock: true },
+    ],
+    art: { vessel: "packet", body: "#FFC21A", label: "#1F7A3F", ink: "#FFF6D6", cap: "#1F7A3F" },
+    tags: ["chips", "banana", "kerala", "new"],
+    createdRank: 0.6,
+  },
+  {
+    id: "masala-makhana",
+    brand: "Lotus Lane",
+    name: "Peri Masala Makhana",
+    category: "snack",
+    heat: 2,
+    scoville: 5000,
+    description:
+      "Roasted fox nuts, never fried, tossed with Kashmiri chilli, chaat masala and ghee. Light enough to finish the tin by accident.",
+    notes: ["Fox nuts", "Kashmiri chilli", "Chaat masala"],
+    variants: [
+      { id: "80", label: "80 g", price: 179, mrp: 229, inStock: true },
+      { id: "160", label: "160 g", price: 329, mrp: 429, inStock: true },
+    ],
+    art: { vessel: "packet", body: "#FF6FA3", label: "#FFF4F8", ink: "#6B0F33", cap: "#6B0F33" },
+    tags: ["makhana", "roasted", "healthy", "new"],
+    createdRank: 0.8,
+  },
+  {
+    id: "ratlami-sev",
+    brand: "Indori Namkeen Co.",
+    name: "Ratlami Sev",
+    category: "snack",
+    heat: 3,
+    scoville: 15000,
+    description:
+      "Crisp gram-flour sev spiced with clove, black pepper and red chilli, the way Ratlam has made it for a hundred years. Chai's best friend.",
+    notes: ["Gram flour", "Clove", "Red chilli"],
+    variants: [
+      { id: "200", label: "200 g", price: 119, mrp: 140, inStock: true },
+      { id: "400", label: "400 g", price: 219, mrp: 270, inStock: true },
+    ],
+    art: { vessel: "packet", body: "#2D6CDF", label: "#FFE14D", ink: "#0B2A66", cap: "#FFE14D" },
+    tags: ["namkeen", "sev", "tea-time"],
+    createdRank: 1.5,
+  },
+  {
+    id: "chilli-peanuts",
+    brand: "Teekha House",
+    name: "Chilli Garlic Peanuts",
+    category: "snack",
+    heat: 3,
+    scoville: 20000,
+    description:
+      "Bold peanuts in a crunchy besan coat with garlic, curry leaf and Guntur chilli. Dangerous with a cold drink and a cricket match.",
+    notes: ["Peanut", "Garlic", "Guntur chilli"],
+    variants: [
+      { id: "150", label: "150 g", price: 149, mrp: 179, inStock: true },
+      { id: "300", label: "300 g", price: 269, mrp: 339, inStock: false },
+    ],
+    art: { vessel: "packet", body: "#7A3BEA", label: "#C6F432", ink: "#22073F", cap: "#C6F432" },
+    tags: ["namkeen", "peanuts", "garlic"],
+    createdRank: 2.5,
   },
 ];

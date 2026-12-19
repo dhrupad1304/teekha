@@ -3,7 +3,7 @@
  * the catalogue never needs paise, and integers make every total exact.
  */
 
-export type Category = "sauce" | "oil" | "achaar" | "rub";
+export type Category = "sauce" | "oil" | "achaar" | "rub" | "snack";
 
 export interface Variant {
   id: string;
@@ -13,7 +13,7 @@ export interface Variant {
   inStock: boolean;
 }
 
-export type Vessel = "bottle" | "jar" | "tin" | "pouch";
+export type Vessel = "bottle" | "jar" | "tin" | "pouch" | "packet";
 
 export interface Product {
   id: string;

@@ -19,8 +19,9 @@
   position: relative;
   aspect-ratio: 1 / 0.95;
   background:
-    radial-gradient(circle at 50% 110%, rgb(0 0 0 / 12%), transparent 60%),
-    color-mix(in oklab, var(--tile) 22%, #fff6e8);
+    radial-gradient(circle at 50% 115%, rgb(0 0 0 / 18%), transparent 55%),
+    radial-gradient(rgb(255 255 255 / 35%) 1.2px, transparent 1.4px) 0 0 / 14px 14px,
+    color-mix(in oklab, var(--tile) 42%, #fff1dc);
   border-bottom: 2px solid var(--ink);
   overflow: hidden;
   touch-action: pan-y;
@@ -38,6 +39,30 @@
 .back {
   opacity: 0;
   transform: translateX(30%) rotate(8deg);
+}
+
+.card:hover .media[data-side="front"] .front {
+  transform: translateY(-6px) rotate(-3deg) scale(1.04);
+}
+
+.card:hover .sticker {
+  animation: wiggle 0.5s var(--ease-spring);
+}
+
+.newTag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
 }
 
 .media[data-side="back"] .front {
@@ -251,6 +276,15 @@
   from {
     opacity: 0;
     transform: translateY(14px);
+  }
+}
+
+@keyframes wiggle {
+  30% {
+    transform: rotate(-22deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(-4deg) scale(1.05);
   }
 }
 

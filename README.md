@@ -1,6 +1,6 @@
 # Teekha · the last five screens before "order placed"
 
-A small shopping flow for **Teekha**, a made-up store selling small-batch Indian hot sauces, chilli oils, achaar and rubs. It covers browsing, the bag, coupons, checkout and a mocked payment, ending on an order confirmation.
+A small shopping flow for **Teekha**, a made-up store selling small-batch Indian hot sauces, chilli oils, achaar, rubs and spicy snacks (chips, namkeen, makhana). It covers browsing, the bag, coupons, checkout and a mocked payment, ending on an order confirmation.
 
 **Live:** _add your deployed link here_ · **Video:** _add your recording link here_
 
@@ -66,7 +66,7 @@ Data, state and components are kept apart: `lib/` knows nothing about React, the
 
 - **Money** is whole rupees, formatted in the Indian style everywhere (`₹1,299`, `₹1,24,999`).
 - **Delivery** is free when the items total (after product discounts, before the coupon) is ₹999 or more; otherwise ₹49. Basing it on the pre-coupon total means applying a coupon can never suddenly add a delivery fee.
-- **Coupons**: one at a time. Minimums count item prices after product discounts. Percentage coupons round down and are capped; no coupon can take off more than the items it applies to. `ACHAAR20` only counts achaar. Expiry dates are valid through the end of that day, Indian time.
+- **Coupons**: one at a time. Minimums count item prices after product discounts. Percentage coupons round down and are capped; no coupon can take off more than the items it applies to. `ACHAAR20` only counts achaar and `CRUNCH50` only counts snacks. Expiry dates are valid through the end of that day, Indian time.
 - **If the bag drops below a coupon's minimum**, the coupon stays attached but is paused, and the bag says exactly how much more to add. Go back above the minimum and it applies again.
 - **Cash on delivery** only for orders under ₹5,000.
 - **Max 10** of any one item per order. Sold-out sizes are shown but can't be picked.
@@ -87,11 +87,11 @@ Card details stay in component state on the checkout page. They're never written
 
 ## Checklist against the brief
 
-**01 Listing:** 15 products with image, brand, name, price, struck-out MRP and % off · sort by price both ways, discount and heat · filters for category, price and heat (the heat-scale bar in the hero) · add to bag with a size picker in a sheet · live bag count in the header · skeleton loading and empty states. _Extras:_ search, wishlist, skeleton loaders, label flip on hover or swipe.
+**01 Listing:** 21 products across five categories, including snacks, with image, brand, name, price, struck-out MRP and % off · sort by price both ways, discount and heat · filters for category (the "Shop by craving" tiles), price and heat (the heat-scale bar in the hero) · add to bag with a size picker in a sheet · live bag count in the header · skeleton loading and empty states. _Extras:_ search, wishlist, skeleton loaders, label flip on hover or swipe.
 
 **02 Bag:** image, name, size (changeable in place), price, stepper, remove · full price breakdown · free delivery over ₹999 with "Add ₹X more" and a progress bar · link to coupons; applied coupon shown with Remove · empty bag with a way back. _Extras:_ undo after remove, move to wishlist, "You're saving ₹X".
 
-**03 Coupons:** 6 coupons with code, title, description, minimum and expiry · Available and Unavailable lists with the reason ("Add ₹240 more to unlock", "Expired on…") · flat and percentage-with-cap types · one at a time; applying returns to the bag · manual entry with specific errors. _Extras:_ best-offer highlight, expandable terms, copy code.
+**03 Coupons:** 7 coupons with code, title, description, minimum and expiry · Available and Unavailable lists with the reason ("Add ₹240 more to unlock", "Expired on…") · flat and percentage-with-cap types · one at a time; applying returns to the bag · manual entry with specific errors. _Extras:_ best-offer highlight, expandable terms, copy code.
 
 **04 Checkout:** saved address with change and add-new (validated) · order summary as a side panel on desktop and a sticky bar on mobile · UPI apps + UPI ID validation · card number grouped in fours, MM/YY, CVV, name, Visa/Mastercard/RuPay detection · net banking quick picks + full list · COD under ₹5,000 · Pay button shows the exact amount, stays disabled until valid and says why · processing state; double taps blocked. _Extras:_ masked saved cards, delivery slot picker, remembers the last method, keyboard-friendly (native radios, Enter submits, focus moves to the first bad field).
 

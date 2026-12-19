@@ -4,17 +4,18 @@
 
 ## The store
 
-Teekha sells Indian heat: hot sauces, chilli oils, achaar and spice rubs. I wanted products with real variants (bottle and jar sizes priced differently), a natural extra filter (heat), and a personality the UI could lean into. A chilli shop gets to be loud.
+Teekha sells Indian heat: hot sauces, chilli oils, achaar, spice rubs, and spicy snacks like ghost-pepper chips, Ratlami sev and masala makhana. I wanted products with real variants (bottle and jar sizes priced differently), a natural extra filter (heat), and a personality the UI could lean into. A chilli shop gets to be loud.
 
 ## Design direction
 
 **The shop is loud; checkout is calm.**
 
-- **Palette.** Chilli-leaf green, chilli red and turmeric on warm white. Green carries the brand and the trust moments (checkout, success); red is only for the primary action; turmeric marks deals and savings.
+- **Palette.** Chilli-leaf green, chilli red and turmeric on warm white. Green carries the brand and the trust moments (checkout, success); red is only for the primary action; turmeric marks deals and savings. The shop page adds pop colours (pink, lime, mango, grape, blue) for category tiles and badges. They are decoration only, never text colours, and each pairing passes contrast checks.
 - **Type.** Bricolage Grotesque, squeezed to its condensed width for big uppercase headlines, normal width for body text. JetBrains Mono for the "spec label" details: brands, Scoville numbers, coupon codes, section kickers.
 - **Shapes.** Thick ink outlines and hard offset shadows on cards and buttons in the shop. Discount badges are starbursts; coupons are tickets with a perforated edge and notches.
+- **The shop page is meant to feel like a snack aisle:** a scrolling offers ticker, a hero with floating products and a spinning "new snacks" badge, and big "Shop by craving" category tiles in loud colours.
 - **The heat scale** is the signature element: a five-step bar in the hero (Mild → Unholy) that works as a filter. The same scale shows up as a small meter on every card.
-- **Products are drawn, not photographed.** Each one is an SVG built from its vessel type (bottle, jar, tin, pouch) and its colours in the catalogue, so the shelf looks consistent and no image can break. Hovering a card (or swiping it on a phone) turns the bottle to its back label, with the Scoville rating and tasting notes.
+- **Products are drawn, not photographed.** Each one is an SVG built from its vessel type (bottle, jar, tin, pouch, chip packet) and its colours in the catalogue, so the shelf looks consistent and no image can break. Hovering a card (or swiping it on a phone) turns the bottle to its back label, with the Scoville rating and tasting notes.
 - **Checkout drops the theatrics.** Thin borders, soft shadows, more space, a green trust line, and a test-mode note that tells you exactly which test values do what. It's the screen that has to feel safe.
 - **Small things.** A sad empty bottle for empty states. The bag button jolts when something is added. The success screen draws a check mark, bursts chillies and stamps "Order placed". All motion is switched off under `prefers-reduced-motion`.
 

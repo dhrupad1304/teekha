@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { COUPONS } from "../data/coupons";
 import { bestCoupon, checkManualCode, discountFor, evaluateCoupon, findCoupon, splitCoupons } from "./coupons";
 import { resolveLines } from "./pricing";
 
@@ -64,6 +65,16 @@ describe("evaluateCoupon", () => {
   });
 });
 
+describe("CRUNCH50 (snacks only)", () => {
+  it("needs ₹299 of snacks; sauces don't count", () => {
+    const r = evaluateCoupon(c("CRUNCH50"), bag(["bhoot-reserve", "250", 2], ["bhut-chips", "150", 1]), NOW); // snacks ₹199
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.message).toBe("Add ₹100 more of snacks to unlock");
+    const ok = evaluateCoupon(c("CRUNCH50"), bag(["bhut-chips", "150", 2]), NOW); // ₹398
+    expect(ok.ok && ok.discount).toBe(50);
+  });
+});
+
 describe("bestCoupon", () => {
   it("picks the biggest saving", () => {
     // ₹2,000 of items: HEAT15 → 300, BURN200 → 200, FIRSTDROP → 100
@@ -78,7 +89,7 @@ describe("bestCoupon", () => {
 describe("splitCoupons", () => {
   it("puts every coupon in exactly one list", () => {
     const { available, unavailable } = splitCoupons(bag(["naga-garlic", "100", 2]), NOW);
-    expect(available.length + unavailable.length).toBe(6);
+    expect(available.length + unavailable.length).toBe(COUPONS.length);
     expect(unavailable.at(-1)?.reason).toBe("expired");
   });
 });

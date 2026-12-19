@@ -71,9 +71,9 @@ async function run(name, viewport) {
   assert((await page.$$("article")).length >= 12, "at least 12 products listed");
   await page.select("select", "price-asc");
   const sorted = await page
-    .waitForFunction(() => document.querySelector("article h3")?.textContent === "Smoked Chilli Salt", { timeout: 3000 })
+    .waitForFunction(() => document.querySelector("article h3")?.textContent === "Bhut Jolokia Chips", { timeout: 3000 })
     .then(() => true, () => false);
-  assert(sorted, "price low→high puts the cheapest (₹199) first");
+  assert(sorted, "price low→high puts the cheapest (₹99 chips) first");
   await page.select("select", "relevance");
   await page.evaluate(() => window.scrollTo(0, 0));
   await shot("01-listing");

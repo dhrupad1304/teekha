@@ -44,7 +44,21 @@ const VESSELS = {
     label: { x: 56, y: 84, w: 88, h: 96 },
     capRound: 2,
   },
+  packet: {
+    // A puffed-up chip packet with crimped seals top and bottom.
+    body: "M38 36Q100 24 162 36L168 184Q100 198 32 184Z",
+    cap: "",
+    label: { x: 46, y: 66, w: 108, h: 100 },
+    capRound: 0,
+  },
 } as const;
+
+/** Zig-zag seal strip for chip packets. */
+function crimp(y: number, x0: number, x1: number) {
+  let d = `M${x0} ${y}`;
+  for (let x = x0; x < x1; x += 8) d += `l4 6l4 -6`;
+  return `${d}V${y - 10}H${x0}Z`;
+}
 
 interface Props {
   product: Product;
@@ -65,7 +79,15 @@ export function ProductArt({ product, side = "front", className }: Props) {
     <svg viewBox="0 0 200 220" className={className} aria-hidden="true" focusable="false">
       {/* ground shadow */}
       <ellipse cx="100" cy="210" rx="62" ry="6" fill="rgb(0 0 0 / 14%)" />
-      {art.vessel === "tin" ? (
+      {art.vessel === "packet" ? (
+        <>
+          <path d={v.body} fill={art.body} />
+          <path d={crimp(36, 38, 162)} fill={art.cap} />
+          <path d={crimp(196, 32, 168)} fill={art.cap} />
+          {/* a burst of colour behind the label, like real snack packaging */}
+          <circle cx="100" cy="118" r="62" fill="rgb(255 255 255 / 14%)" />
+        </>
+      ) : art.vessel === "tin" ? (
         <>
           <path d={v.body} fill={art.body} />
           <path d={v.cap} fill={art.cap} />
@@ -90,7 +112,14 @@ export function ProductArt({ product, side = "front", className }: Props) {
       )}
 
       {/* label */}
-      <rect x={L.x} y={L.y} width={L.w} height={L.h} fill={art.label} rx={art.vessel === "tin" ? 0 : 4} />
+      <rect
+        x={L.x}
+        y={L.y}
+        width={L.w}
+        height={L.h}
+        fill={art.label}
+        rx={art.vessel === "tin" ? 0 : art.vessel === "packet" ? 14 : 4}
+      />
 
       {side === "front" ? (
         <g fill={art.ink} textAnchor="middle" fontFamily="var(--font-display)">
@@ -137,7 +166,7 @@ export function ProductArt({ product, side = "front", className }: Props) {
 
       {/* glass highlight */}
       <path
-        d={art.vessel === "bottle" ? "M78 80v100" : art.vessel === "jar" ? "M48 84v96" : art.vessel === "tin" ? "M54 64v120" : "M60 70l-3 110"}
+        d={art.vessel === "bottle" ? "M78 80v100" : art.vessel === "jar" ? "M48 84v96" : art.vessel === "tin" ? "M54 64v120" : art.vessel === "packet" ? "M46 50l-4 120" : "M60 70l-3 110"}
         stroke="rgb(255 255 255 / 28%)"
         strokeWidth="5"
         strokeLinecap="round"

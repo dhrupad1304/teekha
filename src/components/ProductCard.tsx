@@ -48,6 +48,7 @@ export function ProductCard({ product, wished, onWish, onAdd, inBagQty, index }:
       >
         <ProductArt product={product} side="front" className={s.front} />
         <ProductArt product={product} side="back" className={s.back} />
+        {product.tags.includes("new") && <span className={s.newTag}>New</span>}
         {off > 0 && (
           <span className={s.sticker} aria-hidden="true">
             <span className="num">−{off}%</span>

@@ -1,0 +1,77 @@
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.15;
+  max-width: 520px;
+  justify-self: center;
+}
+
+.glow {
+  position: absolute;
+  inset: 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 159 28 / 55%), rgb(232 57 28 / 25%) 45%, transparent 70%);
+  filter: blur(6px);
+}
+
+.item {
+  position: absolute;
+  width: 42%;
+  filter: drop-shadow(6px 10px 0 rgb(0 0 0 / 25%));
+  animation: bob 4s ease-in-out infinite;
+}
+
+.item[data-i="0"] {
+  left: 4%;
+  top: 4%;
+  --r: -10deg;
+  animation-delay: -0.4s;
+}
+
+.item[data-i="1"] {
+  right: 2%;
+  top: 0;
+  width: 46%;
+  --r: 9deg;
+  animation-delay: -1.6s;
+}
+
+.item[data-i="2"] {
+  left: 14%;
+  bottom: 0;
+  --r: 6deg;
+  animation-delay: -2.4s;
+}
+
+.item[data-i="3"] {
+  right: 10%;
+  bottom: 2%;
+  width: 40%;
+  --r: -7deg;
+  animation-delay: -3.1s;
+}
+
+.badge {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 26%;
+  translate: -50% -50%;
+  animation: spin 14s linear infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  50% {
+    transform: translateY(-12px) rotate(calc(var(--r) * -0.5));
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}

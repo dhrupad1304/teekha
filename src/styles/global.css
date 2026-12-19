@@ -20,6 +20,12 @@
   --turmeric: #f5b417;
   --turmeric-soft: #fff3cf;
   --success: #1f7a4d;
+  /* Pop colours for the shop's louder moments (decoration, tiles, badges). */
+  --pink: #ff5c8a;
+  --lime: #c6f432;
+  --mango: #ff9f1c;
+  --grape: #7a3bea;
+  --sky: #2f6beb;
   --danger: #b3261e;
 
   --font-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;

@@ -72,6 +72,20 @@ export const COUPONS: Coupon[] = [
     ],
   },
   {
+    code: "CRUNCH50",
+    title: "₹50 off snacks",
+    description: "Stock the snack drawer. Only on snacks.",
+    kind: { type: "flat", amount: 50 },
+    minOrder: 299,
+    category: "snack",
+    expiresOn: "2027-06-30",
+    terms: [
+      "Flat ₹50 off when you have ₹299 or more of snacks in your bag.",
+      "Only snacks count toward the minimum.",
+      "Cannot be combined with other coupons.",
+    ],
+  },
+  {
     code: "DIWALI300",
     title: "Flat ₹300 off",
     description: "Festive offer. It was a good run.",

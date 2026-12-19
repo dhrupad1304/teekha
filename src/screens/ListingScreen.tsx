@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { AddToBagSheet } from "../components/AddToBagSheet";
+import { CategoryTiles } from "../components/CategoryTiles";
+import { HeroArt } from "../components/HeroArt";
+import { Marquee } from "../components/Marquee";
 import { EmptyBottle, EmptyState } from "../components/EmptyState";
 import { HEAT_LABELS } from "../components/HeatMeter";
 import { Icon } from "../components/Icon";
@@ -80,38 +83,50 @@ export function ListingScreen() {
 
   return (
     <>
+      <Marquee />
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={`page ${s.heroInner}`}>
-          <p className="kicker">Small-batch Indian heat · Shipped in 48 hrs</p>
-          <h1 id="hero-title" className={s.title}>
-            Pick your <em>poison.</em>
-          </h1>
-          <p className={s.lede}>
-            Sauces, chilli oils, achaar and rubs from kitchens across India. Graded on our five-step heat scale, from a
-            breakfast drizzle to a dare.
-          </p>
+          <div className={s.heroText}>
+            <p className={s.kicker}>Small-batch heat · Now with snacks</p>
+            <h1 id="hero-title" className={s.title}>
+              Pick <span className={s.outline}>your</span> <em>poison.</em>
+            </h1>
+            <p className={s.lede}>
+              Sauces, chilli oils, achaar, rubs and now crunchy snacks from kitchens across India. Graded on our
+              five-step heat scale, from a breakfast drizzle to a dare.
+            </p>
 
-          <div className={s.scale} role="group" aria-label="Filter by heat">
-            {HEAT_LABELS.map((label, i) => {
-              const lvl = i + 1;
-              const on = state.heat.includes(lvl);
-              return (
-                <button
-                  key={label}
-                  type="button"
-                  className={s.step}
-                  aria-pressed={on}
-                  style={{ "--i": i } as React.CSSProperties}
-                  onClick={() => toggleIn("heat", state.heat, lvl)}
-                >
-                  <span className={`${s.stepN} mono`}>0{lvl}</span>
-                  <span className={s.stepLabel}>{label}</span>
-                </button>
-              );
-            })}
+            <div className={s.scale} role="group" aria-label="Filter by heat">
+              {HEAT_LABELS.map((label, i) => {
+                const lvl = i + 1;
+                const on = state.heat.includes(lvl);
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    className={s.step}
+                    aria-pressed={on}
+                    style={{ "--i": i } as React.CSSProperties}
+                    onClick={() => toggleIn("heat", state.heat, lvl)}
+                  >
+                    <span className={`${s.stepN} mono`}>0{lvl}</span>
+                    <span className={s.stepLabel}>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
+          <HeroArt />
         </div>
       </section>
+
+      <div className="page">
+        <CategoryTiles
+          products={products}
+          selected={state.categories}
+          onToggle={(c) => toggleIn("cat", state.categories, c)}
+        />
+      </div>
 
       <div className={`page ${s.toolbar}`}>
         <div className={s.searchWrap}>
@@ -123,7 +138,7 @@ export function ListingScreen() {
             id="search"
             type="search"
             className={`input ${s.search}`}
-            placeholder="Search “garlic”, “ghost”, “achaar”…"
+            placeholder="Search “chips”, “garlic”, “ghost”…"
             value={state.search}
             onChange={(e) => update({ q: e.target.value })}
             autoComplete="off"
@@ -131,19 +146,7 @@ export function ListingScreen() {
           />
         </div>
 
-        <div className={s.chips} role="group" aria-label="Filter by category and price">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={s.chip}
-              aria-pressed={state.categories.includes(c)}
-              onClick={() => toggleIn("cat", state.categories, c)}
-            >
-              {CATEGORY_LABEL[c]}
-            </button>
-          ))}
-          <span className={s.divider} aria-hidden="true" />
+        <div className={s.chips} role="group" aria-label="More filters">
           {PRICE_CAPS.map((cap) => (
             <button
               key={cap}
