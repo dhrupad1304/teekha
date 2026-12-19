@@ -1,14 +1,65 @@
-# Teekha · the last five screens before "order placed"
+# Teekha 🌶️ · Engineering assignment submission
 
-A small shopping flow for **Teekha**, a made-up store selling small-batch Indian hot sauces, chilli oils, achaar, rubs and spicy snacks (chips, namkeen, makhana). It covers browsing, the bag, coupons, checkout and a mocked payment, ending on an order confirmation.
+**Built by Dhrupad Gupta** for the Quickeee engineering assignment.
 
-**Live:** https://teekha.vercel.app · **Video:** [Watch the walkthrough](https://drive.google.com/file/d/1-5eVqQELhbq3L3-UTCP41yYpRm2ukP_2/view?usp=sharing)
+Teekha is a made-up store selling small-batch Indian hot sauces, chilli oils, achaar, rubs and spicy snacks (chips, namkeen, makhana). This repo covers the last five screens before "order placed": **product listing → bag → coupons → checkout → order success**, with a mocked payment gateway.
+
+## Submission links
+
+| What | Link |
+| --- | --- |
+| 🚀 **Live app** | **https://teekha.vercel.app** |
+| 🎥 **Video walkthrough** | **[Watch on Google Drive](https://drive.google.com/file/d/1-5eVqQELhbq3L3-UTCP41yYpRm2ukP_2/view?usp=sharing)** |
+| 💻 **Source code** | https://github.com/dhrupad1304/teekha |
+| 🖼️ **Screenshots** (all five screens, mobile + desktop) | [`docs/screenshots`](docs/screenshots) and below |
+| 🧠 **Thought process** | [`THOUGHT_PROCESS.md`](THOUGHT_PROCESS.md) |
+| 📘 **Setup & stack** | [Run it](#run-it) and [Stack, and why](#stack-and-why) in this README |
+
+## Try it in two minutes
+
+1. Open **https://teekha.vercel.app** and filter by a heat level or tap a **Shop by craving** tile (try **Snacks**).
+2. Add a few products. Pick a size in the sheet and watch the bag count in the header.
+3. In the **bag**, change quantities and sizes. Refresh the page: the bag is still there.
+4. Open **coupons** and apply `HEAT15`, or try `SCOVILLE25` to see the "Add ₹X more to unlock" message.
+5. At **checkout**, pay with UPI ID `fail@upi` to see a failed payment, then retry with Google Pay or card `4242 4242 4242 4242`.
+6. The **success** screen shows the order ID, amount paid, payment method and estimated delivery.
+
+| To see | Use |
+| --- | --- |
+| A successful card payment | `4242 4242 4242 4242`, any future expiry, any 3-digit CVV |
+| A declined card | `4000 0000 0000 0002` |
+| A failed UPI payment | UPI ID `fail@upi` |
+| Cash on delivery switched off | Put more than ₹5,000 in the bag |
+
+Nothing is ever charged: the payment gateway is a mock.
+
+## Screenshots
+
+**Mobile (390 px)**
 
 | Listing | Bag | Coupons | Checkout | Success |
 | --- | --- | --- | --- | --- |
-| ![](docs/screenshots/01-listing-mobile.png) | ![](docs/screenshots/02-bag-mobile.png) | ![](docs/screenshots/03-coupons-mobile.png) | ![](docs/screenshots/04-checkout-mobile.png) | ![](docs/screenshots/05-success-mobile.png) |
+| ![Listing on mobile](docs/screenshots/01-listing-mobile.png) | ![Bag on mobile](docs/screenshots/02-bag-mobile.png) | ![Coupons on mobile](docs/screenshots/03-coupons-mobile.png) | ![Checkout on mobile](docs/screenshots/04-checkout-mobile.png) | ![Success on mobile](docs/screenshots/05-success-mobile.png) |
 
-Desktop screenshots are in [`docs/screenshots`](docs/screenshots). The design reasoning, trade-offs and what I'd do next are in [`THOUGHT_PROCESS.md`](THOUGHT_PROCESS.md).
+**Desktop (1440 px)**
+
+| Listing | Bag |
+| --- | --- |
+| ![Listing on desktop](docs/screenshots/01-listing-desktop.png) | ![Bag on desktop](docs/screenshots/02-bag-desktop.png) |
+| **Coupons** | **Checkout** |
+| ![Coupons on desktop](docs/screenshots/03-coupons-desktop.png) | ![Checkout on desktop](docs/screenshots/04-checkout-desktop.png) |
+| **Success** | |
+| ![Success on desktop](docs/screenshots/05-success-desktop.png) | |
+
+## Highlights
+
+- **Totals always match.** One pure function, `computeTotals()` in `src/lib/pricing.ts`, produces every number on the bag, coupons, checkout and receipt.
+- **Bag persists** across refreshes and stays in sync across browser tabs.
+- **Coupons:** flat and percentage-with-cap types, minimum orders, expiry and category-only offers, with clear reasons when one can't be used.
+- **Checkout:** UPI, card (with Visa/Mastercard/RuPay detection), net banking and cash on delivery. The Pay button shows the exact amount, explains what's missing, and blocks double taps.
+- **Failure path:** a failed payment keeps the bag and offers retry or another method.
+- **Responsive** from 360 px to 1440 px; **accessible**, with labels, visible focus, keyboard support and zero axe-core WCAG A/AA violations.
+- **Tested:** 47 unit tests for the pricing and coupon logic, plus a browser test that runs the whole flow at mobile and desktop sizes.
 
 ## Run it
 
@@ -71,17 +122,9 @@ Data, state and components are kept apart: `lib/` knows nothing about React, the
 - **Cash on delivery** only for orders under ₹5,000.
 - **Max 10** of any one item per order. Sold-out sizes are shown but can't be picked.
 
-## Testing the payment paths
+## Payment data
 
-Nothing is ever charged; the gateway is a mock (`mockCharge` in `src/lib/payments.ts`).
-
-| To see | Use |
-| --- | --- |
-| A successful card payment | `4242 4242 4242 4242`, any future expiry, any 3-digit CVV |
-| Card brand detection | Visa `4…`, Mastercard `5555 5555 5555 4444`, RuPay `6…` |
-| A declined card | `4000 0000 0000 0002` |
-| A failed UPI payment | UPI ID `fail@upi` |
-| COD switched off | Put more than ₹5,000 in the bag |
+The gateway is a mock (`mockCharge` in `src/lib/payments.ts`). Card brand detection: Visa `4…`, Mastercard `5555 5555 5555 4444`, RuPay `6…`.
 
 Card details stay in component state on the checkout page. They're never written to storage; the order keeps only the brand and last four digits.
 
