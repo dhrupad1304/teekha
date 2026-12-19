@@ -7,10 +7,11 @@ interface Props {
   couponCode?: string | null;
   /** Show the "you're saving" ribbon. */
   showSavings?: boolean;
+  totalLabel?: string;
 }
 
 /** The receipt-style breakdown. Every row comes from computeTotals(). */
-export function PriceBreakdown({ totals: t, couponCode, showSavings = true }: Props) {
+export function PriceBreakdown({ totals: t, couponCode, showSavings = true, totalLabel = "Amount payable" }: Props) {
   return (
     <div className={s.wrap}>
       <dl className={s.list}>
@@ -46,7 +47,7 @@ export function PriceBreakdown({ totals: t, couponCode, showSavings = true }: Pr
           </dd>
         </div>
         <div className={`${s.row} ${s.total}`}>
-          <dt>Amount payable</dt>
+          <dt>{totalLabel}</dt>
           <dd className="num">{formatINR(t.payable)}</dd>
         </div>
       </dl>

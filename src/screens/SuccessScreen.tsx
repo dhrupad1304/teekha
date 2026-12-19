@@ -161,7 +161,7 @@ export function SuccessScreen() {
               );
             })}
           </ul>
-          <PriceBreakdown totals={order.totals} couponCode={order.couponCode} />
+          <PriceBreakdown totals={order.totals} couponCode={order.couponCode} totalLabel={cod ? "To pay on delivery" : "Amount paid"} />
         </section>
       </div>
     </div>
