@@ -35,7 +35,7 @@ describe("computeTotals", () => {
 
   it("charges delivery under ₹999 and says how much more is needed", () => {
     // Smoked Chilli Salt 100 g: ₹199 (MRP ₹249)
-    const lines = resolveLines([{ productId: "smoked-salt", variantId: "100", qty: 2 }]);
+    const lines = resolveLines([{ id: "smoked-salt", productId: "smoked-salt", variantId: "100", qty: 2 }]);
     const t = computeTotals(lines, null, NOW);
     expect(t.subtotal).toBe(398);
     expect(t.totalMrp).toBe(498);
@@ -49,8 +49,8 @@ describe("computeTotals", () => {
     // 3 × ₹333 isn't in the catalogue, so: 649 (Bhoot 250) + 349 (Byadgi 200) = 998, +1 short
     const short = computeTotals(
       resolveLines([
-        { productId: "bhoot-reserve", variantId: "250", qty: 1 },
-        { productId: "byadgi-oil", variantId: "200", qty: 1 },
+        { id: "bhoot-reserve", productId: "bhoot-reserve", variantId: "250", qty: 1 },
+        { id: "byadgi-oil", productId: "byadgi-oil", variantId: "200", qty: 1 },
       ]),
       null,
       NOW,
@@ -62,8 +62,8 @@ describe("computeTotals", () => {
 
   it("keeps every line of the breakdown consistent", () => {
     const lines = resolveLines([
-      { productId: "naga-garlic", variantId: "100", qty: 2 },
-      { productId: "chilli-crisp", variantId: "400", qty: 1 },
+      { id: "naga-garlic", productId: "naga-garlic", variantId: "100", qty: 2 },
+      { id: "chilli-crisp", productId: "chilli-crisp", variantId: "400", qty: 1 },
     ]);
     const t = computeTotals(lines, coupon("HEAT15"), NOW);
     expect(t.totalMrp - t.productDiscount).toBe(t.subtotal);
@@ -73,15 +73,15 @@ describe("computeTotals", () => {
 
   it("ignores lines whose product or variant no longer exists", () => {
     const lines = resolveLines([
-      { productId: "ghost", variantId: "x", qty: 1 },
-      { productId: "smoked-salt", variantId: "nope", qty: 1 },
-      { productId: "smoked-salt", variantId: "100", qty: 1 },
+      { id: "ghost", productId: "ghost", variantId: "x", qty: 1 },
+      { id: "smoked-salt", productId: "smoked-salt", variantId: "nope", qty: 1 },
+      { id: "smoked-salt", productId: "smoked-salt", variantId: "100", qty: 1 },
     ]);
     expect(lines).toHaveLength(1);
   });
 
   it("drops an invalid coupon's discount instead of trusting it", () => {
-    const lines = resolveLines([{ productId: "smoked-salt", variantId: "100", qty: 1 }]);
+    const lines = resolveLines([{ id: "smoked-salt", productId: "smoked-salt", variantId: "100", qty: 1 }]);
     const t = computeTotals(lines, coupon("HEAT15"), NOW);
     expect(t.couponDiscount).toBe(0);
   });

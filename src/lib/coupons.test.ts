@@ -5,7 +5,7 @@ import { resolveLines } from "./pricing";
 const NOW = new Date("2026-12-19T10:00:00+05:30");
 const c = (code: string) => findCoupon(code)!;
 const bag = (...items: Array<[string, string, number]>) =>
-  resolveLines(items.map(([productId, variantId, qty]) => ({ productId, variantId, qty })));
+  resolveLines(items.map(([productId, variantId, qty]) => ({ id: productId + variantId, productId, variantId, qty })));
 
 describe("discountFor", () => {
   it("applies flat amounts", () => {
@@ -68,7 +68,7 @@ describe("bestCoupon", () => {
   it("picks the biggest saving", () => {
     // ₹2,000 of items: HEAT15 → 300, BURN200 → 200, FIRSTDROP → 100
     const lines = bag(["naga-garlic", "100", 4]); // ₹1,996
-    expect(bestCoupon(lines, NOW)?.code).toBe("HEAT15");
+    expect(bestCoupon(lines, NOW)).toMatchObject({ coupon: { code: "HEAT15" }, discount: 299 });
   });
   it("is null for an empty bag", () => {
     expect(bestCoupon([], NOW)).toBeNull();

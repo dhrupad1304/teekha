@@ -31,6 +31,8 @@ export interface Product {
 }
 
 export interface BagLine {
+  /** Stable id for the line, kept when its size changes (keeps React keys and focus stable). */
+  id: string;
   productId: string;
   variantId: string;
   qty: number;
