@@ -1,0 +1,285 @@
+import type { Category, Product } from "../types";
+
+export const CATEGORY_LABEL: Record<Category, string> = {
+  sauce: "Hot sauces",
+  oil: "Chilli oils",
+  achaar: "Achaar",
+  rub: "Rubs & flakes",
+};
+
+/**
+ * The catalogue. Treat it like an API response: screens only read it through
+ * `lib/catalog.ts`, so swapping this for a real fetch touches one file.
+ */
+export const PRODUCTS: Product[] = [
+  {
+    id: "bhoot-reserve",
+    brand: "Teekha House",
+    name: "Bhoot Jolokia Reserve",
+    category: "sauce",
+    heat: 5,
+    scoville: 410000,
+    description:
+      "Assam ghost peppers aged for 90 days with smoked jaggery and a squeeze of Gondhoraj lime. One drop is a sentence; two is a paragraph.",
+    notes: ["Ghost pepper", "Smoked jaggery", "Gondhoraj lime"],
+    variants: [
+      { id: "150", label: "150 ml", price: 449, mrp: 599, inStock: true },
+      { id: "250", label: "250 ml", price: 649, mrp: 899, inStock: true },
+    ],
+    art: { vessel: "bottle", body: "#B3170F", label: "#F6E7C8", ink: "#2B0705", cap: "#151515" },
+    tags: ["ghost", "fermented", "bestseller"],
+    createdRank: 3,
+  },
+  {
+    id: "kashmiri-smoke",
+    brand: "Valley Fire",
+    name: "Kashmiri Smoke",
+    category: "sauce",
+    heat: 2,
+    scoville: 2400,
+    description:
+      "Deep red, gently warm and very smoky. Kashmiri chillies roasted over apple wood, blended with roasted garlic. A breakfast sauce.",
+    notes: ["Kashmiri chilli", "Apple-wood smoke", "Roasted garlic"],
+    variants: [
+      { id: "150", label: "150 ml", price: 299, mrp: 349, inStock: true },
+      { id: "250", label: "250 ml", price: 449, mrp: 549, inStock: true },
+    ],
+    art: { vessel: "bottle", body: "#7A1F1A", label: "#E9D9B6", ink: "#3A0E0B", cap: "#C9A227" },
+    tags: ["smoky", "mild", "everyday"],
+    createdRank: 9,
+  },
+  {
+    id: "mango-habanero",
+    brand: "Konkan Coast Co.",
+    name: "Alphonso Habanero",
+    category: "sauce",
+    heat: 3,
+    scoville: 38000,
+    description:
+      "Ratnagiri Alphonso pulp meets habanero. Sweet up front, then the heat climbs a staircase. Brilliant on paneer tikka and fried fish.",
+    notes: ["Alphonso mango", "Habanero", "Black salt"],
+    variants: [
+      { id: "150", label: "150 ml", price: 349, mrp: 449, inStock: true },
+      { id: "250", label: "250 ml", price: 529, mrp: 699, inStock: true },
+    ],
+    art: { vessel: "bottle", body: "#F29A1F", label: "#FFF3D6", ink: "#5A2A00", cap: "#2E7D32" },
+    tags: ["fruity", "sweet", "bestseller"],
+    createdRank: 5,
+  },
+  {
+    id: "green-thecha",
+    brand: "Kolhapur Kitchen",
+    name: "Green Thecha Sauce",
+    category: "sauce",
+    heat: 3,
+    scoville: 30000,
+    description:
+      "The Maharashtrian pounded chutney, made pourable. Raw green chilli, garlic and roasted peanuts, bright and grassy.",
+    notes: ["Green chilli", "Peanut", "Garlic"],
+    variants: [
+      { id: "150", label: "150 ml", price: 279, mrp: 329, inStock: true },
+      { id: "250", label: "250 ml", price: 419, mrp: 499, inStock: false },
+    ],
+    art: { vessel: "bottle", body: "#3E7B27", label: "#EEF2D9", ink: "#1C3510", cap: "#141414" },
+    tags: ["green", "tangy", "garlic"],
+    createdRank: 11,
+  },
+  {
+    id: "naga-garlic",
+    brand: "Northeast Heat",
+    name: "Naga Garlic Blast",
+    category: "sauce",
+    heat: 5,
+    scoville: 650000,
+    description:
+      "Naga king chilli from Kohima with a frankly irresponsible amount of garlic. For people who read Scoville charts for fun.",
+    notes: ["Naga king chilli", "Garlic", "Fermented"],
+    variants: [
+      { id: "100", label: "100 ml", price: 499, mrp: 649, inStock: true },
+      { id: "200", label: "200 ml", price: 849, mrp: 1199, inStock: false },
+    ],
+    art: { vessel: "bottle", body: "#2A0A0A", label: "#E8391C", ink: "#FFF1E0", cap: "#E8391C" },
+    tags: ["naga", "extreme", "garlic"],
+    createdRank: 1,
+  },
+  {
+    id: "tamarind-peri",
+    brand: "Goa Gully",
+    name: "Tamarind Peri-Peri",
+    category: "sauce",
+    heat: 2,
+    scoville: 8000,
+    description:
+      "Goan peri-peri with sour tamarind and a hint of feni-style vinegar. Tangy, garlicky, endlessly dippable.",
+    notes: ["Bird's eye chilli", "Tamarind", "Coconut vinegar"],
+    variants: [
+      { id: "150", label: "150 ml", price: 259, mrp: 299, inStock: true },
+      { id: "250", label: "250 ml", price: 389, mrp: 459, inStock: true },
+    ],
+    art: { vessel: "bottle", body: "#9C3D10", label: "#FCE1B6", ink: "#3E1503", cap: "#1F6F78" },
+    tags: ["tangy", "goan", "everyday"],
+    createdRank: 8,
+  },
+  {
+    id: "chilli-crisp",
+    brand: "Teekha House",
+    name: "Desi Chilli Crisp",
+    category: "oil",
+    heat: 3,
+    scoville: 15000,
+    description:
+      "Crunchy fried shallots, garlic and Guntur chilli flakes suspended in cold-pressed groundnut oil. Spoon it on everything, including ice cream.",
+    notes: ["Guntur chilli", "Fried shallot", "Groundnut oil"],
+    variants: [
+      { id: "200", label: "200 g", price: 399, mrp: 499, inStock: true },
+      { id: "400", label: "400 g", price: 699, mrp: 949, inStock: true },
+    ],
+    art: { vessel: "jar", body: "#8E1B0E", label: "#F4E4C1", ink: "#2C0905", cap: "#1B1B1B" },
+    tags: ["crunchy", "bestseller", "umami"],
+    createdRank: 2,
+  },
+  {
+    id: "byadgi-oil",
+    brand: "Malnad Pantry",
+    name: "Byadgi Garlic Oil",
+    category: "oil",
+    heat: 2,
+    scoville: 12000,
+    description:
+      "Byadgi chillies give this oil its brick-red colour and mild, fruity warmth. Toasted garlic and curry leaves round it out.",
+    notes: ["Byadgi chilli", "Curry leaf", "Toasted garlic"],
+    variants: [
+      { id: "200", label: "200 g", price: 349, mrp: 399, inStock: true },
+      { id: "400", label: "400 g", price: 629, mrp: 749, inStock: true },
+    ],
+    art: { vessel: "jar", body: "#B5401E", label: "#FBEBD0", ink: "#4A1607", cap: "#5B7F2B" },
+    tags: ["mild", "south-indian", "garlic"],
+    createdRank: 10,
+  },
+  {
+    id: "ghost-oil",
+    brand: "Northeast Heat",
+    name: "Ghost Pepper Oil",
+    category: "oil",
+    heat: 5,
+    scoville: 300000,
+    description:
+      "Bhut jolokia steeped in mustard oil with Sichuan-style pepper and toasted sesame. Numbing, burning, completely moreish.",
+    notes: ["Bhut jolokia", "Mustard oil", "Timur pepper"],
+    variants: [
+      { id: "150", label: "150 g", price: 549, mrp: 699, inStock: true },
+      { id: "300", label: "300 g", price: 949, mrp: 1299, inStock: true },
+    ],
+    art: { vessel: "jar", body: "#1E0B08", label: "#F2B705", ink: "#1E0B08", cap: "#F2B705" },
+    tags: ["ghost", "numbing", "extreme"],
+    createdRank: 4,
+  },
+  {
+    id: "bharwa-achaar",
+    brand: "Nani's Pantry",
+    name: "Lal Mirch Bharwa",
+    category: "achaar",
+    heat: 3,
+    scoville: 20000,
+    description:
+      "Fat red chillies stuffed with mustard, fennel and amchur, sun-cured in mustard oil the Banarasi way. Made in small batches.",
+    notes: ["Red chilli", "Mustard seed", "Fennel"],
+    variants: [
+      { id: "250", label: "250 g", price: 329, mrp: 399, inStock: true },
+      { id: "500", label: "500 g", price: 599, mrp: 749, inStock: true },
+    ],
+    art: { vessel: "jar", body: "#C4361B", label: "#FFF4DC", ink: "#4D1206", cap: "#E2B23A" },
+    tags: ["pickle", "sun-cured", "classic"],
+    createdRank: 7,
+  },
+  {
+    id: "gongura",
+    brand: "Guntur Grove",
+    name: "Andhra Gongura",
+    category: "achaar",
+    heat: 4,
+    scoville: 50000,
+    description:
+      "Sour sorrel leaves cooked down with Guntur chillies and garlic. The pride of Andhra kitchens, and a dangerous thing to have with hot rice.",
+    notes: ["Gongura leaf", "Guntur chilli", "Sesame oil"],
+    variants: [
+      { id: "250", label: "250 g", price: 299, mrp: 349, inStock: true },
+      { id: "500", label: "500 g", price: 549, mrp: 649, inStock: true },
+    ],
+    art: { vessel: "jar", body: "#4B5B1E", label: "#F1EAD0", ink: "#1E260A", cap: "#A62B14" },
+    tags: ["pickle", "sour", "andhra"],
+    createdRank: 12,
+  },
+  {
+    id: "lime-birdseye",
+    brand: "Konkan Coast Co.",
+    name: "Lime & Bird's Eye",
+    category: "achaar",
+    heat: 4,
+    scoville: 75000,
+    description:
+      "Whole limes and bird's eye chillies, salted and left in the sun until soft. Bitter, sour, salty and sharp all at once.",
+    notes: ["Lime", "Bird's eye chilli", "Rock salt"],
+    variants: [
+      { id: "250", label: "250 g", price: 279, mrp: 279, inStock: true },
+      { id: "500", label: "500 g", price: 499, mrp: 549, inStock: true },
+    ],
+    art: { vessel: "jar", body: "#C9B226", label: "#FFFBEA", ink: "#3D3505", cap: "#2F6B2F" },
+    tags: ["pickle", "citrus", "konkan"],
+    createdRank: 13,
+  },
+  {
+    id: "tandoori-rub",
+    brand: "Spice Route Lab",
+    name: "Tandoori Fire Rub",
+    category: "rub",
+    heat: 3,
+    scoville: 25000,
+    description:
+      "Kashmiri chilli, kasuri methi, black cardamom and a pinch of charcoal salt. Rub, rest for an hour, grill hot.",
+    notes: ["Kashmiri chilli", "Kasuri methi", "Black cardamom"],
+    variants: [
+      { id: "100", label: "100 g", price: 249, mrp: 299, inStock: true },
+      { id: "250", label: "250 g", price: 499, mrp: 649, inStock: true },
+    ],
+    art: { vessel: "tin", body: "#D04A1D", label: "#1D1D1B", ink: "#F6D8A8", cap: "#1D1D1B" },
+    tags: ["grill", "bbq", "smoky"],
+    createdRank: 6,
+  },
+  {
+    id: "smoked-salt",
+    brand: "Valley Fire",
+    name: "Smoked Chilli Salt",
+    category: "rub",
+    heat: 1,
+    scoville: 1000,
+    description:
+      "Himalayan pink salt cold-smoked with dried Kashmiri chillies. The gentlest thing in the store, and somehow the most addictive.",
+    notes: ["Pink salt", "Kashmiri chilli", "Cold smoke"],
+    variants: [
+      { id: "100", label: "100 g", price: 199, mrp: 249, inStock: true },
+      { id: "200", label: "200 g", price: 349, mrp: 449, inStock: true },
+    ],
+    art: { vessel: "pouch", body: "#E7B9A6", label: "#FFFFFF", ink: "#5C2414", cap: "#5C2414" },
+    tags: ["mild", "finishing", "salt"],
+    createdRank: 14,
+  },
+  {
+    id: "reaper-flakes",
+    brand: "Teekha House",
+    name: "Reaper Flakes",
+    category: "rub",
+    heat: 5,
+    scoville: 1500000,
+    description:
+      "Pure crushed Carolina Reaper, grown in Nilgiris greenhouses. Comes with a warning label and a tiny spoon. Use the tiny spoon.",
+    notes: ["Carolina Reaper", "Single ingredient", "Sun-dried"],
+    variants: [
+      { id: "25", label: "25 g", price: 399, mrp: 499, inStock: true },
+      { id: "50", label: "50 g", price: 699, mrp: 899, inStock: true },
+    ],
+    art: { vessel: "pouch", body: "#141414", label: "#E8391C", ink: "#FFFFFF", cap: "#E8391C" },
+    tags: ["reaper", "extreme", "flakes"],
+    createdRank: 0,
+  },
+];
